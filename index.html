@@ -4,277 +4,340 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050305">
 <title>⚔️ Tier List · Dragón Primordial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root {
+:root{
   --fire:#ff4d00;--ember:#ff8c00;--gold:#ffd700;
-  --dark:#050305;--deep:#0d0509;--blood:#8b0000;
-  --teal:#00c8a0;--purple:#9b00ff;--card-bg:rgba(20,5,10,0.9);
-  --s:#ff2244;--a:#ff8c00;--b:#ffd700;--c:#00c8a0;--d:#9b00ff;--f:#555;
+  --dark:#050305;--deep:#0d0509;--card:#160910;--card-alta:#241018;
+  --teal:#00c8a0;--purple:#c860ff;
+  --text:#f0e0c0;--muted:#b9a58a;--border:#4a2a1c;
+  --s:#ff2244;--a:#ff8c00;--b:#ffd700;--c:#00c8a0;--d:#b04dff;--f:#8d8288;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:var(--dark);color:#e8d5b0;font-family:'Cinzel',serif;overflow-x:hidden;min-height:100vh;}
-body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 0 L60 60 M60 0 L0 60' stroke='rgba(255,120,0,0.025)' stroke-width='0.5'/%3E%3C/svg%3E") repeat;pointer-events:none;z-index:0;}
+body{background:var(--dark);color:var(--text);font-family:'Cinzel',serif;font-size:1rem;line-height:1.5;overflow-x:hidden;min-height:100vh;}
+button,input{font:inherit;color:inherit;}
+button{cursor:pointer;background:none;border:none;}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+[hidden]{display:none !important;}
+h1,h2,h3{font-family:'Cinzel Decorative',serif;line-height:1.2;}
+#brasas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+#brasas.en-login{z-index:201;}
+
+/* ── PANEL CON ESQUINAS CORTADAS ──
+   El borde es el fondo del elemento y ::before pinta el relleno encima. */
+.corte{--corte:12px;--borde:var(--border);--relleno:var(--card);--grosor:1px;
+  position:relative;isolation:isolate;background:var(--borde);
+  clip-path:polygon(var(--corte) 0,100% 0,100% calc(100% - var(--corte)),calc(100% - var(--corte)) 100%,0 100%,0 var(--corte));}
+.corte::before{content:'';position:absolute;inset:var(--grosor);z-index:-1;background:var(--relleno);clip-path:inherit;}
+.corte:focus-visible{outline:none;--borde:var(--gold);--grosor:3px;}
+
+/* ── BOTONES ── */
+.btn-fire{font-weight:700;padding:0.8rem 1.8rem;min-height:48px;background:linear-gradient(135deg,var(--fire),var(--ember));color:#1a0500;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:filter 0.2s;}
+.btn-fire:hover:not(:disabled){filter:brightness(1.15);}
+.btn-fire:focus-visible{outline:none;background:var(--gold);}
+.btn-fire:disabled{background:var(--card-alta);color:var(--muted);cursor:not-allowed;}
+.btn-sec{padding:0.6rem 1.1rem;min-height:44px;border:1px solid var(--border);color:var(--muted);font-size:0.9rem;transition:color 0.2s,border-color 0.2s;}
+.btn-sec:hover{border-color:var(--ember);color:var(--text);}
+
+/* ── LOGIN ── */
+#login-screen{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 115%,#4a1200 0%,#1a0605 38%,var(--dark) 70%);z-index:200;display:flex;padding:1.5rem;overflow-y:auto;}
+.login-box{margin:auto;max-width:440px;width:100%;text-align:center;position:relative;}
+.login-box h1{font-size:clamp(2.6rem,12vw,4.2rem);font-weight:900;color:var(--gold);text-shadow:0 0 40px rgba(255,77,0,0.7);}
+.login-sub{font-family:'IM Fell English',serif;font-style:italic;color:var(--text);font-size:1.25rem;margin:0.4rem 0 2.2rem;}
+.login-box form{text-align:left;}
+.login-box label{display:block;margin-bottom:0.5rem;}
+.login-input{width:100%;background:var(--deep);border:1px solid #7a4526;padding:0.85rem 1rem;font-size:1.05rem;}
+.login-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);}
+.login-input::placeholder{color:#94806a;}
+.login-error{color:#ff8a66;font-size:0.95rem;min-height:1.5rem;margin:0.3rem 0;}
+.login-box .btn-fire{width:100%;font-size:1.05rem;}
+.existing-users{margin-top:2rem;}
+.existing-label{color:var(--muted);margin-bottom:0.7rem;font-size:0.95rem;}
+.user-chips{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;}
 
 /* ── HEADER ── */
-.header{background:rgba(8,2,6,0.97);border-bottom:1px solid rgba(255,140,0,0.15);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
-.logo{font-family:'Cinzel Decorative',serif;font-size:1rem;background:linear-gradient(135deg,#ffd700,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.user-badge{display:flex;align-items:center;gap:0.8rem;font-size:0.7rem;letter-spacing:0.15em;color:var(--ember);}
-.user-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--fire),var(--purple));display:flex;align-items:center;justify-content:center;font-size:0.9rem;border:1px solid rgba(255,140,0,0.3);}
-.btn-logout{background:transparent;border:1px solid rgba(255,60,0,0.3);color:rgba(255,100,50,0.6);font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.15em;padding:0.3rem 0.7rem;cursor:pointer;transition:all 0.2s;text-transform:uppercase;}
-.btn-logout:hover{border-color:var(--fire);color:var(--fire);}
+.header{background:rgba(8,2,6,0.96);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;}
+.header-in{max-width:1240px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:0.4rem 2rem;}
+.logo{font-family:'Cinzel Decorative',serif;font-weight:700;color:var(--gold);white-space:nowrap;}
+.nav-tabs{display:flex;}
+.tab-btn{padding:1.1rem 1.2rem;color:var(--muted);border-bottom:3px solid transparent;transition:color 0.2s;}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--fire);font-weight:700;}
+.tab-btn:focus-visible{outline-offset:-4px;}
+.user-badge{margin-left:auto;display:flex;align-items:center;gap:0.7rem;min-width:0;}
+.user-avatar{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--fire),var(--ember));color:#1a0500;font-weight:700;display:grid;place-items:center;}
+#header-username{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 
-/* ── LOGIN SCREEN ── */
-#login-screen{position:fixed;inset:0;background:var(--dark);z-index:200;display:flex;align-items:center;justify-content:center;padding:2rem;}
-.login-box{background:var(--card-bg);border:1px solid rgba(255,140,0,0.2);padding:3rem;max-width:420px;width:100%;text-align:center;box-shadow:0 0 60px rgba(255,80,0,0.1);}
-.login-box h2{font-family:'Cinzel Decorative',serif;font-size:1.3rem;background:linear-gradient(135deg,#ffd700,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.5rem;}
-.login-box p{font-family:'IM Fell English',serif;font-style:italic;color:rgba(232,213,176,0.5);font-size:0.9rem;margin-bottom:2rem;}
-.login-input{width:100%;background:rgba(5,3,5,0.8);border:1px solid rgba(255,140,0,0.25);color:#e8d5b0;font-family:'Cinzel',serif;font-size:0.85rem;padding:0.9rem 1.2rem;outline:none;margin-bottom:0.8rem;letter-spacing:0.08em;transition:border-color 0.25s;}
-.login-input:focus{border-color:var(--ember);box-shadow:0 0 20px rgba(255,120,0,0.1);}
-.login-input::placeholder{color:rgba(255,140,0,0.25);}
-.btn-fire{width:100%;font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.9rem 2rem;background:linear-gradient(135deg,#ff4500,#ff8c00);color:#fff;border:none;cursor:pointer;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);box-shadow:0 0 25px rgba(255,80,0,0.4);transition:all 0.25s;margin-bottom:0.8rem;}
-.btn-fire:hover{background:linear-gradient(135deg,#ff6a00,#ffaa00);box-shadow:0 0 40px rgba(255,120,0,0.6);transform:translateY(-2px);}
-.login-error{color:var(--fire);font-size:0.7rem;letter-spacing:0.1em;min-height:1rem;margin-bottom:0.5rem;}
-.existing-users{margin-top:1.5rem;border-top:1px solid rgba(255,140,0,0.1);padding-top:1.5rem;}
-.existing-label{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,140,0,0.4);margin-bottom:0.8rem;}
-.user-chips{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;}
-.user-chip{font-size:0.65rem;letter-spacing:0.1em;padding:0.35rem 0.9rem;border:1px solid rgba(255,140,0,0.2);color:rgba(255,140,0,0.6);cursor:pointer;transition:all 0.2s;clip-path:polygon(5px 0%,100% 0%,calc(100% - 5px) 100%,0% 100%);}
-.user-chip:hover{background:rgba(255,100,0,0.1);border-color:var(--ember);color:var(--gold);}
-
-/* ── NAV TABS ── */
-.nav-tabs{display:flex;background:rgba(8,2,6,0.8);border-bottom:1px solid rgba(255,140,0,0.1);position:relative;z-index:1;}
-.tab-btn{flex:1;padding:1rem;font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;background:transparent;border:none;color:rgba(232,213,176,0.4);cursor:pointer;transition:all 0.25s;border-bottom:2px solid transparent;}
-.tab-btn.active{color:var(--gold);border-bottom-color:var(--ember);background:rgba(255,100,0,0.05);}
-.tab-btn:hover:not(.active){color:rgba(232,213,176,0.7);}
-
-/* ── MAIN WRAP ── */
-.main{max-width:1100px;margin:0 auto;padding:2rem;position:relative;z-index:1;}
+/* ── CONTENIDO ── */
+.main{max-width:1240px;margin:0 auto;padding:2rem 1.5rem 3rem;position:relative;z-index:1;}
+.main.con-ficha{padding-bottom:13rem;}
 .tab-panel{display:none;}
 .tab-panel.active{display:block;}
+.tablero{display:grid;grid-template-columns:326px minmax(0,1fr);gap:2rem;align-items:start;}
+.cabecera{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:0.9rem;}
+.cabecera h2{font-size:1.25rem;color:var(--gold);}
+.cabecera span{color:var(--muted);font-size:0.9rem;white-space:nowrap;}
 
-/* ── POOL ── */
-.pool-section{margin-bottom:2rem;}
-.section-title{font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--ember);margin-bottom:1rem;display:flex;align-items:center;gap:0.8rem;}
-.section-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(255,140,0,0.3),transparent);}
-.pool{display:flex;flex-wrap:wrap;gap:0.6rem;min-height:80px;padding:1rem;background:rgba(5,3,5,0.6);border:1px solid rgba(255,140,0,0.1);border-style:dashed;}
-.pool.drag-over{border-color:var(--ember);background:rgba(255,100,0,0.05);}
+/* ── SIN CLASIFICAR ── */
+.pool-section{position:sticky;top:5.5rem;}
+.pool{display:grid;grid-template-columns:repeat(3,1fr);align-content:start;gap:0.5rem;min-height:120px;padding:0.7rem;background:rgba(13,5,9,0.85);border:1px dashed #6b3d26;transition:border-color 0.2s,background 0.2s;}
+.pool-vacio{grid-column:1/-1;align-self:center;text-align:center;font-family:'IM Fell English',serif;font-style:italic;font-size:1.1rem;color:var(--muted);padding:1rem;}
+.leyenda{display:flex;flex-wrap:wrap;gap:0.3rem 1rem;list-style:none;margin-top:0.8rem;color:var(--muted);font-size:0.85rem;}
+.leyenda li::before{content:'';display:inline-block;width:14px;height:4px;background:var(--rareza);vertical-align:middle;margin-right:0.45rem;}
+.ayuda{font-family:'IM Fell English',serif;font-style:italic;color:var(--muted);font-size:1.05rem;margin-top:0.8rem;}
 
-/* ── BEAST CARD ── */
-.beast-card{display:flex;flex-direction:column;align-items:center;gap:0.3rem;padding:0.7rem 0.8rem;background:var(--card-bg);border:1px solid rgba(255,140,0,0.15);cursor:grab;transition:all 0.2s;user-select:none;min-width:80px;position:relative;}
+/* ── TARJETA ── */
+.beast-card{--corte:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0.6rem 0.2rem 0.7rem;min-width:0;cursor:grab;user-select:none;-webkit-user-select:none;transition:background 0.15s;}
+.tablero .beast-card{scroll-margin:8rem 0 13rem;}
+.beast-card::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--rareza);}
+.beast-card:hover{--relleno:var(--card-alta);--borde:var(--ember);}
 .beast-card:active{cursor:grabbing;}
-.beast-card.dragging{opacity:0.4;transform:scale(0.95);}
-.beast-card:hover{border-color:rgba(255,140,0,0.4);box-shadow:0 4px 16px rgba(180,60,0,0.3);transform:translateY(-3px);}
-.beast-emoji{font-size:1.8rem;line-height:1;}
-.beast-name{font-size:0.52rem;letter-spacing:0.08em;text-transform:uppercase;color:rgba(232,213,176,0.7);text-align:center;max-width:80px;line-height:1.3;}
-.beast-element{font-size:0.55rem;color:rgba(255,140,0,0.5);}
-.beast-rarity-dot{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;}
+.beast-card.dragging{opacity:0.35;}
+.beast-card.elegida{--borde:var(--gold);--grosor:3px;--relleno:#3a1a10;}
+.beast-emoji{font-size:2rem;line-height:1.25;}
+.beast-name{font-size:0.78rem;font-weight:600;line-height:1.3;}
+.beast-poder{font-size:0.78rem;color:var(--muted);line-height:1.3;}
 
-/* ── TIER ROW ── */
-.tier-row{display:flex;margin-bottom:0.5rem;min-height:90px;}
-.tier-label{width:64px;min-width:64px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel Decorative',serif;font-size:1.4rem;font-weight:900;border-right:1px solid rgba(255,255,255,0.08);}
-.tier-s .tier-label{background:rgba(255,34,68,0.25);color:var(--s);}
-.tier-a .tier-label{background:rgba(255,140,0,0.2);color:var(--a);}
-.tier-b .tier-label{background:rgba(255,215,0,0.15);color:var(--b);}
-.tier-c .tier-label{background:rgba(0,200,160,0.15);color:var(--c);}
-.tier-d .tier-label{background:rgba(155,0,255,0.15);color:var(--d);}
-.tier-f .tier-label{background:rgba(80,80,80,0.2);color:var(--f);}
-.tier-zone{flex:1;display:flex;flex-wrap:wrap;gap:0.5rem;padding:0.6rem;align-content:flex-start;background:rgba(5,3,5,0.4);border:1px solid transparent;transition:all 0.2s;}
-.tier-zone.drag-over{border-color:rgba(255,140,0,0.3);background:rgba(255,100,0,0.04);}
+/* ── TIERS ── */
+.tier-row{display:flex;min-height:104px;margin-bottom:6px;}
+.tier-label{flex:none;width:76px;display:grid;place-items:center;font-family:'Cinzel Decorative',serif;font-size:2rem;font-weight:900;color:#140308;background:var(--tier);clip-path:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px);}
+/* La S arde: es la fila más alta y la única con brillo */
+.tier-s{min-height:124px;}
+.tier-s .tier-label{font-size:3.2rem;color:#fff3d0;background:linear-gradient(0deg,#ff8c00,#ff2244 55%,#b3001e);}
+.tier-s .tier-zone{background:linear-gradient(90deg,rgba(255,60,20,0.3),rgba(22,9,16,0.9) 55%);}
+.tier-zone{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:0.45rem;padding:0.5rem;align-content:center;background:rgba(22,9,16,0.9);border:1px solid var(--border);border-left:none;transition:border-color 0.2s,background 0.2s;}
+.tier-zone .beast-card{width:92px;}
+.drag-over,.eligiendo .tier-zone:hover{border-color:var(--gold) !important;background:rgba(255,140,0,0.16) !important;}
+.eligiendo .tier-zone{cursor:pointer;border-color:#8a5227;}
+.save-row{display:flex;gap:0.8rem;margin-top:1.2rem;flex-wrap:wrap;align-items:center;}
+.save-msg{color:var(--muted);font-size:0.95rem;}
+.save-msg.pendiente{color:var(--ember);}
 
-/* ── SAVE BTN ── */
-.save-row{display:flex;gap:0.8rem;margin-top:1.5rem;flex-wrap:wrap;align-items:center;}
-.btn-save{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.75rem 2rem;background:linear-gradient(135deg,rgba(255,69,0,0.8),rgba(255,140,0,0.8));color:#fff;border:none;cursor:pointer;clip-path:polygon(7px 0%,100% 0%,calc(100% - 7px) 100%,0% 100%);transition:all 0.25s;}
-.btn-save:hover{box-shadow:0 0 30px rgba(255,100,0,0.5);transform:translateY(-2px);}
-.btn-reset{font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.7rem 1.5rem;background:transparent;color:rgba(255,140,0,0.5);border:1px solid rgba(255,140,0,0.2);cursor:pointer;transition:all 0.2s;}
-.btn-reset:hover{border-color:var(--ember);color:var(--ember);}
-.save-msg{font-size:0.65rem;letter-spacing:0.2em;color:var(--teal);opacity:0;transition:opacity 0.3s;}
-.save-msg.show{opacity:1;}
+/* ── FICHA DE LA CRIATURA ELEGIDA ── */
+.ficha{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#1c0a10;border-top:2px solid var(--ember);box-shadow:0 -12px 40px rgba(0,0,0,0.7);animation:subir 0.2s ease-out;}
+@keyframes subir{from{transform:translateY(100%);}}
+.ficha-in{max-width:1240px;margin:0 auto;padding:1rem 1.5rem;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:0.8rem 1.2rem;align-items:center;}
+.ficha-emoji{font-size:3rem;line-height:1.1;}
+.ficha h3{font-size:1.1rem;color:var(--gold);}
+.ficha p{font-size:0.9rem;color:var(--text);}
+.ficha .ficha-hab{font-family:'IM Fell English',serif;font-style:italic;color:var(--muted);font-size:1.05rem;}
+.ficha-tiers{display:flex;gap:0.35rem;}
+.ficha-tiers button{width:46px;height:46px;font-weight:700;font-size:1.15rem;color:#140308;background:var(--tier);}
+.ficha-tiers button:hover{filter:brightness(1.2);}
+.ficha-tiers button[aria-pressed="true"]{box-shadow:inset 0 0 0 3px #140308,0 0 0 2px var(--text);}
+.ficha-acc{display:flex;gap:0.4rem;}
 
 /* ── VERSUS ── */
-.versus-wrap{text-align:center;padding:1rem 0;}
-.versus-intro{font-family:'IM Fell English',serif;font-style:italic;color:rgba(232,213,176,0.5);font-size:1rem;margin-bottom:2rem;}
-.versus-selectors{display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;align-items:center;margin-bottom:2.5rem;}
-@media(max-width:640px){.versus-selectors{grid-template-columns:1fr;}}
-.vs-side{background:var(--card-bg);border:1px solid rgba(255,140,0,0.15);padding:1.5rem;}
-.vs-side-title{font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;margin-bottom:1rem;}
-.vs-side.beast-side .vs-side-title{color:var(--ember);}
-.vs-side.monster-side .vs-side-title{color:var(--purple);}
-.vs-select{width:100%;background:rgba(5,3,5,0.8);border:1px solid rgba(255,140,0,0.25);color:#e8d5b0;font-family:'Cinzel',serif;font-size:0.75rem;padding:0.8rem;outline:none;cursor:pointer;}
-.vs-select option{background:#0d0509;}
-.vs-preview{margin-top:1rem;padding:1rem;background:rgba(5,3,5,0.5);min-height:80px;display:flex;flex-direction:column;align-items:center;gap:0.4rem;}
-.vs-preview-emoji{font-size:3rem;}
-.vs-preview-name{font-family:'Cinzel Decorative',serif;font-size:0.85rem;color:var(--gold);}
-.vs-preview-desc{font-family:'IM Fell English',serif;font-style:italic;font-size:0.8rem;color:rgba(232,213,176,0.5);text-align:center;max-width:200px;}
-.vs-divider{font-family:'Cinzel Decorative',serif;font-size:2.5rem;color:var(--fire);filter:drop-shadow(0 0 20px rgba(255,80,0,0.6));animation:vsPulse 2s ease-in-out infinite;}
-@keyframes vsPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+.versus-intro{font-family:'IM Fell English',serif;font-style:italic;font-size:1.35rem;text-align:center;margin-bottom:1.6rem;}
+.versus-selectors{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:1.5rem;align-items:center;}
+.vs-side{--corte:18px;--lado:var(--ember);padding:1.4rem;}
+.vs-side.monster-side{--lado:var(--purple);}
+.vs-side h2{font-size:1.2rem;color:var(--lado);margin-bottom:0.9rem;}
+.vs-preview{min-height:176px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin-bottom:1rem;background:radial-gradient(ellipse at 50% 90%,color-mix(in srgb,var(--lado) 28%,transparent),transparent 65%);}
+.vs-preview-emoji{font-size:4.5rem;line-height:1.2;}
+.vs-preview-name{font-family:'Cinzel Decorative',serif;font-weight:700;color:var(--gold);}
+.vs-preview-desc{color:var(--muted);font-size:0.92rem;}
+.vs-roster{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;}
+.vs-roster .beast-card{cursor:pointer;--relleno:var(--deep);}
+.vs-roster .beast-card.elegida{--borde:var(--lado);--relleno:var(--card-alta);}
+.vs-roster .beast-card:disabled{cursor:not-allowed;opacity:0.5;}
+.vs-divider{font-family:'Cinzel Decorative',serif;font-weight:900;font-size:3rem;color:var(--fire);text-shadow:0 0 30px rgba(255,77,0,0.7);text-align:center;}
+.batalla-row{text-align:center;margin:1.8rem 0;}
+.btn-battle{font-size:1.2rem;padding:1rem 3rem;}
 
-.btn-battle{font-family:'Cinzel Decorative',serif;font-size:1rem;letter-spacing:0.15em;text-transform:uppercase;padding:1.1rem 3.5rem;background:linear-gradient(135deg,#ff2200,#ff8c00,#ffd700);color:#fff;border:none;cursor:pointer;clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);box-shadow:0 0 40px rgba(255,80,0,0.5);transition:all 0.3s;margin-bottom:2rem;}
-.btn-battle:hover{transform:translateY(-3px);box-shadow:0 0 60px rgba(255,80,0,0.7);}
-.btn-battle:disabled{opacity:0.4;cursor:not-allowed;transform:none;}
-
-/* ── BATTLE ARENA ── */
-#battle-arena{display:none;background:rgba(5,3,5,0.8);border:1px solid rgba(255,140,0,0.2);padding:2rem;margin-top:1rem;}
+/* ── ARENA ── */
+#battle-arena{display:none;--corte:18px;padding:2rem;scroll-margin-top:5rem;}
 #battle-arena.show{display:block;}
-.arena-fighters{display:grid;grid-template-columns:1fr auto 1fr;gap:1.5rem;align-items:center;margin-bottom:2rem;}
+.arena-fighters{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:1.5rem;align-items:center;margin-bottom:1.5rem;}
 .fighter{text-align:center;}
-.fighter-emoji{font-size:4rem;display:block;margin-bottom:0.5rem;}
-.fighter-name{font-family:'Cinzel Decorative',serif;font-size:0.9rem;color:var(--gold);}
-.fighter-hp-wrap{margin-top:0.8rem;}
-.fighter-hp-label{font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,140,0,0.4);margin-bottom:0.3rem;}
-.hp-bar{height:8px;background:rgba(255,255,255,0.08);border-radius:0;overflow:hidden;}
-.hp-fill{height:100%;background:linear-gradient(90deg,#ff2200,#ff8c00);transition:width 0.6s ease;width:100%;}
-.hp-fill.monster{background:linear-gradient(90deg,#9b00ff,#c860ff);}
-.vs-flash{font-family:'Cinzel Decorative',serif;font-size:2rem;color:var(--fire);text-align:center;filter:drop-shadow(0 0 15px rgba(255,80,0,0.8));}
+.fighter-emoji{font-size:clamp(3.5rem,10vw,5.5rem);line-height:1.2;display:block;}
+.fighter.golpe .fighter-emoji{animation:golpe 0.35s;}
+@keyframes golpe{25%{transform:translateX(-10px) rotate(-6deg);filter:brightness(2);}60%{transform:translateX(8px) rotate(4deg);}}
+.fighter.derrotado .fighter-emoji{filter:grayscale(1);opacity:0.4;}
+.fighter-name{font-family:'Cinzel Decorative',serif;font-weight:700;color:var(--gold);}
+.fighter-hp-label{font-size:0.9rem;margin:0.4rem 0 0.3rem;font-variant-numeric:tabular-nums;}
+.hp-bar{height:14px;background:#33191a;overflow:hidden;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);}
+.hp-fill{height:100%;background:linear-gradient(90deg,var(--fire),var(--ember));transition:width 0.6s ease;width:100%;}
+.hp-fill.monster{background:linear-gradient(90deg,#9b00ff,var(--purple));}
+.vs-flash{font-size:2rem;}
+.battle-log{background:var(--deep);border:1px solid var(--border);padding:1rem 1.2rem;height:230px;overflow-y:auto;font-family:'IM Fell English',serif;font-size:1.08rem;line-height:1.5;scrollbar-color:#7a4526 transparent;}
+.log-line{padding:0.3rem 0;border-bottom:1px solid #2a1418;}
+.log-crit{color:var(--gold);}
+.log-miss{color:var(--muted);}
+.log-result{color:var(--teal);font-size:1.2rem;}
+.winner-banner{display:none;text-align:center;padding:1.6rem 1rem 0;}
+.winner-banner.show{display:block;animation:winnerIn 0.5s ease both;}
+@keyframes winnerIn{from{opacity:0;transform:scale(0.85);}}
+.winner-emoji{font-size:4.5rem;line-height:1.2;display:block;}
+.winner-name{font-family:'Cinzel Decorative',serif;font-weight:900;font-size:clamp(1.5rem,5vw,2.4rem);color:var(--gold);text-shadow:0 0 30px rgba(255,140,0,0.6);line-height:1.2;}
 
-.battle-log{background:rgba(5,3,5,0.7);border:1px solid rgba(255,140,0,0.1);padding:1.2rem;max-height:220px;overflow-y:auto;font-family:'IM Fell English',serif;font-size:0.9rem;line-height:1.8;}
-.battle-log::-webkit-scrollbar{width:4px;}
-.battle-log::-webkit-scrollbar-thumb{background:rgba(255,140,0,0.3);}
-.log-line{padding:0.2rem 0;border-bottom:1px solid rgba(255,255,255,0.04);opacity:0;animation:logAppear 0.4s ease forwards;}
-@keyframes logAppear{to{opacity:1;}}
-.log-hit{color:#ff8c00;}
-.log-crit{color:#ffd700;}
-.log-miss{color:rgba(232,213,176,0.4);}
-.log-result{color:var(--teal);font-family:'Cinzel',serif;font-size:1rem;letter-spacing:0.1em;}
+/* ── AVISO ── */
+.toast{position:fixed;top:5rem;left:50%;transform:translate(-50%,-12px);display:flex;align-items:center;gap:1rem;max-width:calc(100vw - 2rem);background:#1c0a10;border:1px solid var(--teal);padding:0.7rem 1.2rem;z-index:150;opacity:0;visibility:hidden;transition:all 0.25s;}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+.toast button{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:4px;}
 
-.winner-banner{display:none;text-align:center;padding:2rem;margin-top:1.5rem;border:1px solid rgba(255,215,0,0.3);background:rgba(255,200,0,0.05);}
-.winner-banner.show{display:block;animation:winnerIn 0.6s ease both;}
-@keyframes winnerIn{from{opacity:0;transform:scale(0.9);}to{opacity:1;transform:scale(1);}}
-.winner-title{font-family:'Cinzel Decorative',serif;font-size:0.7rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--ember);margin-bottom:0.5rem;}
-.winner-name{font-family:'Cinzel Decorative',serif;font-size:2rem;color:var(--gold);filter:drop-shadow(0 0 20px rgba(255,200,0,0.5));}
-.winner-emoji{font-size:3.5rem;display:block;margin-bottom:0.5rem;}
-
-/* ── TOAST ── */
-.toast{position:fixed;bottom:2rem;right:2rem;background:rgba(10,5,8,0.95);border:1px solid rgba(0,200,160,0.4);color:var(--teal);font-size:0.7rem;letter-spacing:0.15em;padding:0.8rem 1.4rem;z-index:9999;opacity:0;transform:translateY(10px);transition:all 0.3s;pointer-events:none;}
-.toast.show{opacity:1;transform:none;}
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
-@keyframes spin{to{transform:rotate(360deg);}}
+/* ── TABLET Y MÓVIL ── */
+@media(max-width:900px){
+  .tablero{grid-template-columns:minmax(0,1fr);}
+  .pool-section{position:static;}
+  .pool{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));}
+  .ficha-in{grid-template-columns:auto minmax(0,1fr) auto;padding:0.8rem 1rem;}
+  .ficha-tiers{grid-column:1/-1;grid-row:2;}
+  .ficha-tiers button{flex:1;}
+  .ficha-emoji{font-size:2.4rem;}
+}
+@media(max-width:640px){
+  .header-in{flex-wrap:wrap;padding:0.6rem 1rem 0;}
+  .nav-tabs{order:3;width:100%;}
+  .tab-btn{flex:1;padding:0.7rem;}
+  #header-username{max-width:22vw;}
+  .logo .marca{display:none;}
+  .main{padding:1.3rem 1rem 2.5rem;}
+  .main.con-ficha{padding-bottom:16rem;}
+  .tier-label{width:50px;}
+  .tier-row{min-height:96px;}
+  .tier-s .tier-label{font-size:2.4rem;}
+  .tier-zone .beast-card{width:calc((100% - 0.9rem)/3);}
+  .ficha-hab{display:none;}
+  .ficha-acc{flex-direction:column;}
+  .ficha-acc .btn-sec{padding:0.3rem 0.8rem;}
+  .toast{top:7.2rem;width:max-content;}
+  .versus-selectors{grid-template-columns:minmax(0,1fr);gap:0.8rem;}
+  .vs-preview{min-height:140px;}
+  .vs-preview-emoji{font-size:3.5rem;}
+  .vs-side{padding:1.1rem;}
+  .btn-battle{width:100%;}
+  #battle-arena{padding:1.2rem;scroll-margin-top:7rem;}
+  .arena-fighters{gap:0.6rem;}
+  .fighter-name{font-size:0.9rem;}
+  .vs-flash{font-size:1.4rem;}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;}}
 </style>
 </head>
 <body>
 
+<canvas id="brasas" class="en-login" aria-hidden="true"></canvas>
+
 <!-- LOGIN -->
 <div id="login-screen">
   <div class="login-box">
-    <h2>⚔️ Tier List</h2>
-    <p>Bestias &amp; Monstruos — Dragón Primordial</p>
-    <input class="login-input" id="login-input" type="text" placeholder="Tu nombre de guerrero..." maxlength="20" autocomplete="off">
-    <div class="login-error" id="login-error"></div>
-    <button class="btn-fire" onclick="doLogin()">🔥 Entrar</button>
-    <div class="existing-users" id="existing-users-section" style="display:none;">
-      <p class="existing-label">Guerreros conocidos</p>
+    <h1>Tier List</h1>
+    <p class="login-sub">Bestias y Monstruos de Dragón Primordial</p>
+    <form onsubmit="event.preventDefault();doLogin()">
+      <label for="login-input">Tu nombre de guerrero</label>
+      <input class="login-input" id="login-input" type="text" placeholder="Ej. Cazador" maxlength="20" autocomplete="off" aria-describedby="login-error">
+      <div class="login-error" id="login-error" role="alert"></div>
+      <button class="btn-fire" type="submit">🔥 Entrar</button>
+    </form>
+    <div class="existing-users" id="existing-users-section" hidden>
+      <p class="existing-label">O continúa como</p>
       <div class="user-chips" id="user-chips"></div>
     </div>
   </div>
 </div>
 
-<!-- HEADER -->
+<!-- HEADER + NAV -->
 <header class="header">
-  <span class="logo">⚔️ Tier List · Dragón Primordial</span>
-  <div class="user-badge">
-    <div class="user-avatar" id="header-avatar">🔥</div>
-    <span id="header-username">—</span>
-    <button class="btn-logout" onclick="doLogout()">Salir</button>
+  <div class="header-in">
+    <span class="logo">⚔️ Tier List<span class="marca"> · Dragón Primordial</span></span>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="tierlist" aria-current="page" onclick="switchTab('tierlist')">Clasificar</button>
+      <button class="tab-btn" data-tab="versus" onclick="switchTab('versus')">Versus</button>
+    </nav>
+    <div class="user-badge">
+      <div class="user-avatar" id="header-avatar" aria-hidden="true">🔥</div>
+      <span id="header-username">—</span>
+      <button class="btn-sec" onclick="doLogout()">Salir</button>
+    </div>
   </div>
 </header>
 
-<!-- NAV -->
-<div class="nav-tabs">
-  <button class="tab-btn active" onclick="switchTab('tierlist')">📊 Tier List</button>
-  <button class="tab-btn" onclick="switchTab('versus')">⚔️ Versus</button>
-</div>
-
 <!-- MAIN -->
-<div class="main">
+<main class="main" id="main">
 
   <!-- TIER LIST TAB -->
   <div class="tab-panel active" id="tab-tierlist">
-    <br>
-    <!-- POOL -->
-    <div class="pool-section">
-      <p class="section-title">Bestias y Monstruos sin clasificar</p>
-      <div class="pool" id="pool" ondragover="onDragOver(event)" ondrop="onDrop(event,'pool')" ondragleave="onDragLeave(event)"></div>
-    </div>
+    <div class="tablero">
+      <section class="pool-section">
+        <div class="cabecera"><h2>Sin clasificar</h2><span id="pool-cuenta"></span></div>
+        <div class="pool" id="pool" ondragover="onDragOver(event)" ondrop="onDrop(event,'pool')" ondragleave="onDragLeave(event)"></div>
+        <ul class="leyenda" aria-label="Color de la rareza">
+          <li style="--rareza:#ff2244">Mítica</li>
+          <li style="--rareza:#ffd700">Legendaria</li>
+          <li style="--rareza:#b04dff">Épica</li>
+        </ul>
+        <p class="ayuda">Arrastra una criatura a su tier, o tócala para elegirlo.</p>
+      </section>
 
-    <!-- TIERS -->
-    <div>
-      <p class="section-title">Tu clasificación — arrastra y suelta</p>
-      <div id="tier-rows"></div>
-    </div>
-
-    <div class="save-row">
-      <button class="btn-save" onclick="saveTierList()">💾 Guardar mi Tier List</button>
-      <button class="btn-reset" onclick="resetTierList()">↺ Reiniciar</button>
-      <span class="save-msg" id="save-msg">✓ Guardado</span>
+      <section>
+        <div class="cabecera"><h2>Tu clasificación</h2></div>
+        <div id="tier-rows"></div>
+        <div class="save-row">
+          <button class="btn-fire" onclick="saveTierList()">💾 Guardar tier list</button>
+          <button class="btn-sec" onclick="resetTierList()">Reiniciar</button>
+          <span class="save-msg" id="save-msg" role="status"></span>
+        </div>
+      </section>
     </div>
   </div>
 
   <!-- VERSUS TAB -->
   <div class="tab-panel" id="tab-versus">
-    <br>
     <p class="versus-intro">Elige dos criaturas y que el destino decida quién prevalece.</p>
     <div class="versus-selectors">
-      <div class="vs-side beast-side">
-        <p class="vs-side-title">🔥 Bestia</p>
-        <select class="vs-select" id="vs-left" onchange="updateVsPreview('left')">
-          <option value="">— Elige una bestia —</option>
-        </select>
-        <div class="vs-preview" id="preview-left">
-          <span style="font-size:0.75rem;letter-spacing:0.15em;color:rgba(232,213,176,0.3);">Ninguna seleccionada</span>
-        </div>
-      </div>
-      <div class="vs-divider">VS</div>
-      <div class="vs-side monster-side">
-        <p class="vs-side-title">💀 Monstruo</p>
-        <select class="vs-select" id="vs-right" onchange="updateVsPreview('right')">
-          <option value="">— Elige un monstruo —</option>
-        </select>
-        <div class="vs-preview" id="preview-right">
-          <span style="font-size:0.75rem;letter-spacing:0.15em;color:rgba(232,213,176,0.3);">Ninguno seleccionado</span>
-        </div>
-      </div>
+      <section class="vs-side beast-side corte">
+        <h2>Bestia</h2>
+        <div class="vs-preview" id="preview-left"></div>
+        <div class="vs-roster" id="vs-left"></div>
+      </section>
+      <div class="vs-divider" aria-hidden="true">VS</div>
+      <section class="vs-side monster-side corte">
+        <h2>Monstruo</h2>
+        <div class="vs-preview" id="preview-right"></div>
+        <div class="vs-roster" id="vs-right"></div>
+      </section>
+    </div>
+    <div class="batalla-row">
+      <button class="btn-fire btn-battle" id="battle-btn" onclick="startBattle()" disabled>⚔️ ¡Batalla!</button>
     </div>
 
-    <div style="text-align:center;">
-      <button class="btn-battle" id="battle-btn" onclick="startBattle()" disabled>⚔️ ¡BATALLA!</button>
-    </div>
-
-    <div id="battle-arena">
+    <div id="battle-arena" class="corte">
       <div class="arena-fighters">
         <div class="fighter" id="fighter-left">
           <span class="fighter-emoji" id="fl-emoji">🔥</span>
           <div class="fighter-name" id="fl-name">—</div>
-          <div class="fighter-hp-wrap">
-            <div class="fighter-hp-label">HP</div>
-            <div class="hp-bar"><div class="hp-fill" id="fl-hp" style="width:100%"></div></div>
-          </div>
+          <div class="fighter-hp-label" id="fl-num"></div>
+          <div class="hp-bar"><div class="hp-fill" id="fl-hp"></div></div>
         </div>
-        <div class="vs-flash">⚔️</div>
+        <div class="vs-flash" aria-hidden="true">⚔️</div>
         <div class="fighter" id="fighter-right">
           <span class="fighter-emoji" id="fr-emoji">💀</span>
           <div class="fighter-name" id="fr-name">—</div>
-          <div class="fighter-hp-wrap">
-            <div class="fighter-hp-label">HP</div>
-            <div class="hp-bar"><div class="hp-fill monster" id="fr-hp" style="width:100%"></div></div>
-          </div>
+          <div class="fighter-hp-label" id="fr-num"></div>
+          <div class="hp-bar"><div class="hp-fill monster" id="fr-hp"></div></div>
         </div>
       </div>
-      <div class="battle-log" id="battle-log"></div>
+      <div class="battle-log" id="battle-log" role="log" aria-label="Registro de la batalla" tabindex="0"></div>
       <div class="winner-banner" id="winner-banner">
-        <div class="winner-title">✦ VICTORIOSO ✦</div>
         <span class="winner-emoji" id="winner-emoji">🏆</span>
+        <div>Victoria para</div>
         <div class="winner-name" id="winner-name">—</div>
       </div>
     </div>
   </div>
 
-</div>
+</main>
+
+<!-- FICHA DE LA CRIATURA ELEGIDA -->
+<section class="ficha" id="ficha" aria-label="Criatura elegida" hidden></section>
 
 <!-- TOAST -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 // ── DATA ──
@@ -294,21 +357,29 @@ const BESTIAS = [
 ];
 
 const TIERS = ["S","A","B","C","D","F"];
-const RARITY_COLORS = {mitica:"#ff2244",legendaria:"#ffd700",épica:"#9b00ff",rara:"#00c8a0",comun:"#888"};
+const RARITY_COLORS = {mitica:"#ff2244",legendaria:"#ffd700",épica:"#b04dff",rara:"#00c8a0",comun:"#888"};
 
 let currentUser = null;
 let draggingId = null;
 let tierData = {}; // {S:[ids], A:[ids], ...}
+let elegida = null;  // id de la criatura con la ficha abierta
+let sinGuardar = false;
+let vsElegidos = {left:null, right:null};
+let enBatalla = false;
 
 // ── AUTH ──
 function initLogin(){
   const users = getUsers();
-  if(users.length > 0){
-    document.getElementById('existing-users-section').style.display = 'block';
-    const chips = document.getElementById('user-chips');
-    chips.innerHTML = users.map(u => `<span class="user-chip" onclick="quickLogin('${u}')">${u}</span>`).join('');
-  }
-  document.getElementById('login-input').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+  document.getElementById('existing-users-section').hidden = users.length === 0;
+  const chips = document.getElementById('user-chips');
+  chips.innerHTML = '';
+  users.forEach(u => {
+    const chip = document.createElement('button');
+    chip.className = 'btn-sec';
+    chip.textContent = u;
+    chip.onclick = () => quickLogin(u);
+    chips.appendChild(chip);
+  });
 }
 
 function getUsers(){ return JSON.parse(localStorage.getItem('dp_tierlist_users')||'[]'); }
@@ -330,18 +401,23 @@ function quickLogin(name){ loginAs(name); }
 function loginAs(name){
   currentUser = name;
   document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('brasas').classList.remove('en-login');
   document.getElementById('header-username').textContent = name;
   document.getElementById('header-avatar').textContent = name[0].toUpperCase();
   loadTierList();
-  buildTierRows();
-  buildPool();
+  cerrarFicha();
+  marcarGuardado('');
+  pintarTablero();
   populateVsSelects();
 }
 
 function doLogout(){
+  if(sinGuardar && !confirm('Tienes cambios sin guardar. ¿Salir de todos modos?')) return;
+  cerrarFicha();
   currentUser = null;
   tierData = {};
   document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('brasas').classList.add('en-login');
   document.getElementById('login-input').value = '';
   initLogin();
 }
@@ -360,136 +436,269 @@ function loadTierList(){
   TIERS.forEach(t => { if(!tierData[t]) tierData[t] = []; });
 }
 
+function pintarTablero(){
+  buildTierRows();
+  buildPool();
+}
+
 function buildTierRows(){
-  const container = document.getElementById('tier-rows');
-  container.innerHTML = TIERS.map(t => `
-    <div class="tier-row tier-${t.toLowerCase()}">
+  document.getElementById('tier-rows').innerHTML = TIERS.map(t => `
+    <div class="tier-row tier-${t.toLowerCase()}" style="--tier:var(--${t.toLowerCase()})">
       <div class="tier-label">${t}</div>
-      <div class="tier-zone" id="tier-${t}" 
+      <div class="tier-zone" id="tier-${t}"
+        onclick="onZoneClick(event,'${t}')"
         ondragover="onDragOver(event)"
         ondrop="onDrop(event,'${t}')"
         ondragleave="onDragLeave(event)">
-        ${(tierData[t]||[]).map(id => renderCard(id)).join('')}
+        ${tierData[t].map(id => renderCard(id)).join('')}
       </div>
     </div>
   `).join('');
 }
 
 function buildPool(){
-  const allInTiers = new Set(TIERS.flatMap(t => tierData[t]||[]));
-  const pool = document.getElementById('pool');
-  pool.innerHTML = BESTIAS
-    .filter(b => !allInTiers.has(b.id))
-    .map(b => renderCard(b.id))
-    .join('');
-  if(pool.children.length === 0){
-    pool.innerHTML = '<span style="font-size:0.65rem;letter-spacing:0.2em;color:rgba(255,140,0,0.25);align-self:center;padding:0.5rem;">Todas clasificadas ✓</span>';
-  }
+  const allInTiers = new Set(TIERS.flatMap(t => tierData[t]));
+  const libres = BESTIAS.filter(b => !allInTiers.has(b.id));
+  document.getElementById('pool').innerHTML = libres.map(b => renderCard(b.id)).join('')
+    || '<p class="pool-vacio">Todas las criaturas tienen su lugar.</p>';
+  document.getElementById('pool-cuenta').textContent = `Quedan ${libres.length} de ${BESTIAS.length}`;
+}
+
+function contenidoCard(b){
+  return `<span class="beast-emoji">${b.emoji}</span>
+    <span class="beast-name">${b.nombre}</span>
+    <span class="beast-poder">${b.elemento} ${b.poder}</span>`;
 }
 
 function renderCard(id){
   const b = BESTIAS.find(x => x.id === id);
   if(!b) return '';
-  const color = RARITY_COLORS[b.rareza] || '#888';
-  return `<div class="beast-card" id="card-${id}" draggable="true" 
+  return `<div class="beast-card corte${id===elegida?' elegida':''}" id="card-${id}" draggable="true"
+    role="button" tabindex="0" aria-pressed="${id===elegida}"
+    aria-label="${b.nombre} ${b.apellido}, poder ${b.poder}"
+    style="--rareza:${RARITY_COLORS[b.rareza] || '#888'}"
+    onclick="event.stopPropagation();elegir('${id}')"
+    onkeydown="onCardKey(event,'${id}')"
     ondragstart="onDragStart(event,'${id}')"
-    ondragend="onDragEnd(event)"
-    title="${b.nombre} ${b.apellido} · ${b.elemento} · Poder: ${b.poder}">
-    <div class="beast-rarity-dot" style="background:${color};box-shadow:0 0 6px ${color};"></div>
-    <span class="beast-emoji">${b.emoji}</span>
-    <span class="beast-name">${b.nombre}</span>
-    <span class="beast-element">${b.elemento} ${b.tipo==='monstruo'?'M':'B'}</span>
-  </div>`;
+    ondragend="onDragEnd(event)">${contenidoCard(b)}</div>`;
 }
 
+// ── ELEGIR CON TOQUE O TECLADO ──
+function onCardKey(e, id){
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); elegir(id, true); }
+}
+
+function elegir(id, conTeclado){
+  if(elegida === id){ cerrarFicha(); return; }
+  marcarElegida(id);
+  const b = BESTIAS.find(x => x.id === id);
+  const actual = TIERS.find(t => tierData[t].includes(id));
+  const ficha = document.getElementById('ficha');
+  ficha.innerHTML = `<div class="ficha-in">
+    <span class="ficha-emoji">${b.emoji}</span>
+    <div>
+      <h3>${b.nombre} ${b.apellido}</h3>
+      <p>${b.elemento} Poder ${b.poder}, débil a ${b.debilidad.toLowerCase()}</p>
+      <p class="ficha-hab">${b.habilidades.join(', ')}</p>
+    </div>
+    <div class="ficha-tiers" role="group" aria-label="Mover a tier">
+      ${TIERS.map(t => `<button style="--tier:var(--${t.toLowerCase()})" aria-label="Tier ${t}" aria-pressed="${t===actual}" onclick="colocarElegida('${t}')">${t}</button>`).join('')}
+    </div>
+    <div class="ficha-acc">
+      ${actual ? `<button class="btn-sec" onclick="colocarElegida('pool')">Quitar</button>` : ''}
+      <button class="btn-sec" onclick="cerrarFicha()">Cerrar</button>
+    </div>
+  </div>`;
+  ficha.hidden = false;
+  document.getElementById('main').classList.add('con-ficha');
+  document.getElementById('card-' + id).scrollIntoView({block:'nearest'});
+  if(conTeclado) ficha.querySelector('.ficha-tiers button').focus();
+}
+
+function marcarElegida(id){
+  elegida = id;
+  document.querySelectorAll('#tab-tierlist .beast-card').forEach(c => {
+    const si = c.id === 'card-' + id;
+    c.classList.toggle('elegida', si);
+    c.setAttribute('aria-pressed', si);
+  });
+  document.getElementById('tier-rows').classList.toggle('eligiendo', !!id);
+}
+
+function cerrarFicha(){
+  const ficha = document.getElementById('ficha');
+  const card = document.getElementById('card-' + elegida);
+  const devolverFoco = ficha.contains(document.activeElement);
+  marcarElegida(null);
+  ficha.hidden = true;
+  document.getElementById('main').classList.remove('con-ficha');
+  if(devolverFoco && card) card.focus({preventScroll:true});
+}
+
+function colocarElegida(zone){
+  const id = elegida;
+  if(!id) return;
+  mover(id, zone);
+  cerrarFicha();
+  const card = document.getElementById('card-' + id);
+  if(card) card.focus({preventScroll:true});
+}
+
+function onZoneClick(e, zone){ if(elegida) colocarElegida(zone); }
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && elegida) cerrarFicha(); });
+
+// Mueve una criatura a un tier (o al pool). Con antesDe se inserta delante de esa criatura.
+function mover(id, zone, antesDe){
+  if(id === antesDe) return;
+  document.getElementById('toast').classList.remove('show'); // un «Deshacer» antiguo ya no aplica
+  TIERS.forEach(t => { tierData[t] = tierData[t].filter(x => x !== id); });
+  if(zone !== 'pool'){
+    const i = antesDe ? tierData[zone].indexOf(antesDe) : -1;
+    if(i >= 0) tierData[zone].splice(i, 0, id); else tierData[zone].push(id);
+  }
+  marcarPendiente();
+  pintarTablero();
+}
+
+// ── ARRASTRAR Y SOLTAR ──
 function onDragStart(e, id){
   draggingId = id;
+  e.dataTransfer.setData('text/plain', id);
+  e.dataTransfer.effectAllowed = 'move';
+  cerrarFicha();
   setTimeout(() => { const el = document.getElementById('card-'+id); if(el) el.classList.add('dragging'); }, 0);
 }
 function onDragEnd(e){
   const el = document.getElementById('card-'+draggingId);
   if(el) el.classList.remove('dragging');
+  draggingId = null;
 }
 function onDragOver(e){ e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
-function onDragLeave(e){ e.currentTarget.classList.remove('drag-over'); }
+function onDragLeave(e){ if(!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.classList.remove('drag-over'); }
 
 function onDrop(e, zone){
   e.preventDefault();
   e.currentTarget.classList.remove('drag-over');
   if(!draggingId) return;
-
-  // Remove from all zones
-  TIERS.forEach(t => { tierData[t] = (tierData[t]||[]).filter(id => id !== draggingId); });
-
-  if(zone === 'pool'){
-    // just remove from tiers = goes to pool
-  } else {
-    if(!tierData[zone]) tierData[zone] = [];
-    tierData[zone].push(draggingId);
+  // Soltar sobre otra criatura del tier: se coloca delante o detrás según la mitad
+  let antesDe = null;
+  const sobre = e.target.closest('.beast-card');
+  if(sobre && zone !== 'pool'){
+    const r = sobre.getBoundingClientRect();
+    const ref = e.clientX < r.left + r.width/2 ? sobre : sobre.nextElementSibling;
+    antesDe = ref ? ref.id.replace('card-','') : null;
   }
-
-  buildTierRows();
-  buildPool();
+  mover(draggingId, zone, antesDe);
   draggingId = null;
+}
+
+// ── GUARDAR ──
+function marcarPendiente(){
+  sinGuardar = true;
+  const msg = document.getElementById('save-msg');
+  msg.textContent = 'Cambios sin guardar';
+  msg.classList.add('pendiente');
+}
+function marcarGuardado(texto){
+  sinGuardar = false;
+  const msg = document.getElementById('save-msg');
+  msg.textContent = texto;
+  msg.classList.remove('pendiente');
 }
 
 function saveTierList(){
   localStorage.setItem(getTierKey(), JSON.stringify(tierData));
-  const msg = document.getElementById('save-msg');
-  msg.classList.add('show');
-  showToast('💾 Tier List guardada');
-  setTimeout(() => msg.classList.remove('show'), 2500);
+  marcarGuardado('✓ Guardada en este navegador');
+  showToast('Tier list guardada');
 }
 
 function resetTierList(){
+  const anterior = tierData;
+  const usuario = currentUser;
   tierData = {};
   TIERS.forEach(t => tierData[t] = []);
-  buildTierRows();
-  buildPool();
-  showToast('↺ Reiniciado');
+  cerrarFicha();
+  marcarPendiente();
+  pintarTablero();
+  showToast('Tier list reiniciada', 'Deshacer', () => {
+    if(currentUser !== usuario) return;
+    tierData = anterior;
+    cerrarFicha();
+    marcarPendiente();
+    pintarTablero();
+  });
 }
 
 // ── VERSUS ──
 function populateVsSelects(){
-  const bestias = BESTIAS.filter(b => b.tipo === 'bestia');
-  const monstruos = BESTIAS.filter(b => b.tipo === 'monstruo');
+  if(enBatalla) return;
+  vsElegidos = {left:null, right:null};
+  ['left','right'].forEach(side => {
+    const tipo = side === 'left' ? 'bestia' : 'monstruo';
+    document.getElementById('vs-'+side).innerHTML = BESTIAS.filter(b => b.tipo === tipo).map(b =>
+      `<button class="beast-card corte" data-id="${b.id}" aria-pressed="false" style="--rareza:${RARITY_COLORS[b.rareza] || '#888'}"
+        aria-label="${b.nombre} ${b.apellido}, poder ${b.poder}" onclick="elegirVs('${side}','${b.id}')">${contenidoCard(b)}</button>`).join('');
+    updateVsPreview(side);
+  });
+}
 
-  const leftSel = document.getElementById('vs-left');
-  const rightSel = document.getElementById('vs-right');
-
-  leftSel.innerHTML = '<option value="">— Elige una bestia —</option>' +
-    bestias.map(b => `<option value="${b.id}">${b.emoji} ${b.nombre} ${b.apellido} (Poder: ${b.poder})</option>`).join('');
-  rightSel.innerHTML = '<option value="">— Elige un monstruo —</option>' +
-    monstruos.map(b => `<option value="${b.id}">${b.emoji} ${b.nombre} ${b.apellido} (Poder: ${b.poder})</option>`).join('');
+function elegirVs(side, id){
+  if(enBatalla) return;
+  vsElegidos[side] = id;
+  updateVsPreview(side);
 }
 
 function updateVsPreview(side){
-  const selId = side === 'left' ? 'vs-left' : 'vs-right';
-  const previewId = side === 'left' ? 'preview-left' : 'preview-right';
-  const val = document.getElementById(selId).value;
-  const preview = document.getElementById(previewId);
+  const val = vsElegidos[side];
+  const preview = document.getElementById('preview-'+side);
+  document.querySelectorAll(`#vs-${side} .beast-card`).forEach(c => {
+    c.classList.toggle('elegida', c.dataset.id === val);
+    c.setAttribute('aria-pressed', c.dataset.id === val);
+  });
 
-  if(!val){ preview.innerHTML = '<span style="font-size:0.75rem;letter-spacing:0.15em;color:rgba(232,213,176,0.3);">Ninguno seleccionado</span>'; }
+  if(!val){ preview.innerHTML = `<p class="vs-preview-desc">Elige ${side === 'left' ? 'una bestia' : 'un monstruo'} para el combate</p>`; }
   else {
     const b = BESTIAS.find(x => x.id === val);
     preview.innerHTML = `<div class="vs-preview-emoji">${b.emoji}</div>
       <div class="vs-preview-name">${b.nombre} ${b.apellido}</div>
-      <div class="vs-preview-desc">${b.elemento} · Poder ${b.poder} · Débil a ${b.debilidad}</div>`;
+      <div class="vs-preview-desc">${b.elemento} Poder ${b.poder}, débil a ${b.debilidad.toLowerCase()}</div>`;
   }
 
-  const leftVal = document.getElementById('vs-left').value;
-  const rightVal = document.getElementById('vs-right').value;
-  document.getElementById('battle-btn').disabled = !(leftVal && rightVal);
-  
+  const btn = document.getElementById('battle-btn');
+  btn.disabled = !(vsElegidos.left && vsElegidos.right);
+  btn.textContent = '⚔️ ¡Batalla!';
+
   // Reset arena
   document.getElementById('battle-arena').classList.remove('show');
   document.getElementById('winner-banner').classList.remove('show');
 }
 
+// Bloquea la selección mientras dura el combate
+function bloquearVersus(si){
+  enBatalla = si;
+  document.querySelectorAll('.vs-roster .beast-card').forEach(c => c.disabled = si);
+  const btn = document.getElementById('battle-btn');
+  btn.disabled = si;
+  btn.textContent = si ? 'Combatiendo…' : '⚔️ ¡Otra batalla!';
+}
+
+function pintarVida(lado, hp, max){
+  document.getElementById(`f${lado}-hp`).style.width = Math.max(0,(hp/max)*100) + '%';
+  document.getElementById(`f${lado}-num`).textContent = `${Math.ceil(hp)} / ${max} HP`;
+}
+
+function animarGolpe(lado){
+  const f = document.getElementById(lado === 'l' ? 'fighter-left' : 'fighter-right');
+  f.classList.remove('golpe');
+  void f.offsetWidth; // reinicia la animación
+  f.classList.add('golpe');
+}
+
 async function startBattle(){
-  const leftId = document.getElementById('vs-left').value;
-  const rightId = document.getElementById('vs-right').value;
-  if(!leftId || !rightId) return;
+  const leftId = vsElegidos.left;
+  const rightId = vsElegidos.right;
+  if(enBatalla || !leftId || !rightId) return;
 
   const A = BESTIAS.find(b => b.id === leftId);
   const B = BESTIAS.find(b => b.id === rightId);
@@ -503,18 +712,20 @@ async function startBattle(){
   document.getElementById('fl-name').textContent = A.nombre;
   document.getElementById('fr-emoji').textContent = B.emoji;
   document.getElementById('fr-name').textContent = B.nombre;
-  document.getElementById('fl-hp').style.width = '100%';
-  document.getElementById('fr-hp').style.width = '100%';
+  document.querySelectorAll('.fighter').forEach(f => f.classList.remove('golpe','derrotado'));
 
   const log = document.getElementById('battle-log');
   log.innerHTML = '';
 
-  document.getElementById('battle-btn').disabled = true;
+  bloquearVersus(true);
+  arena.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
 
   // Battle simulation
   let hpA = 100 + A.poder;
   let hpB = 100 + B.poder;
   const maxA = hpA, maxB = hpB;
+  pintarVida('l', hpA, maxA);
+  pintarVida('r', hpB, maxB);
 
   const addLog = (text, cls='') => {
     const line = document.createElement('div');
@@ -543,7 +754,8 @@ async function startBattle(){
     else { addLog(`Ronda ${round}: ${A.emoji} <em>${A.nombre}</em> usó <strong>${A.habilidades[round%A.habilidades.length]}</strong> — ${Math.floor(dmgA)} de daño`, 'log-hit'); hpB -= dmgA; }
     
     hpB = Math.max(0, hpB);
-    document.getElementById('fr-hp').style.width = Math.max(0,(hpB/maxB)*100) + '%';
+    pintarVida('r', hpB, maxB);
+    if(!missA) animarGolpe('r');
     if(hpB <= 0){ break; }
 
     await sleep(500);
@@ -559,7 +771,8 @@ async function startBattle(){
     else { addLog(`Ronda ${round}: ${B.emoji} <em>${B.nombre}</em> usó <strong>${B.habilidades[round%B.habilidades.length]}</strong> — ${Math.floor(dmgB)} de daño`, 'log-hit'); hpA -= dmgB; }
 
     hpA = Math.max(0, hpA);
-    document.getElementById('fl-hp').style.width = Math.max(0,(hpA/maxA)*100) + '%';
+    pintarVida('l', hpA, maxA);
+    if(!missB) animarGolpe('l');
     if(hpA <= 0){ break; }
 
     round++;
@@ -579,28 +792,66 @@ async function startBattle(){
   document.getElementById('winner-name').textContent = `${winner.nombre} ${winner.apellido}`;
   banner.classList.add('show');
 
-  document.getElementById('battle-btn').disabled = false;
-  showToast(`🏆 ${winner.nombre} es victorioso`);
+  document.getElementById(winner === A ? 'fighter-right' : 'fighter-left').classList.add('derrotado');
+
+  bloquearVersus(false);
 }
 
 function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
 
 // ── UI ──
 function switchTab(tab){
-  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', (i===0&&tab==='tierlist')||(i===1&&tab==='versus')));
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.getElementById('tab-'+tab).classList.add('active');
+  cerrarFicha();
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    const si = b.dataset.tab === tab;
+    b.classList.toggle('active', si);
+    if(si) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-'+tab));
+  window.scrollTo(0,0);
 }
 
-function showToast(msg){
+let toastTimer = null;
+function showToast(msg, accion, alPulsar){
   const t = document.getElementById('toast');
   t.textContent = msg;
+  if(accion){
+    const btn = document.createElement('button');
+    btn.textContent = accion;
+    btn.onclick = () => { t.classList.remove('show'); alPulsar(); };
+    t.appendChild(btn);
+  }
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), accion ? 7000 : 2500);
+}
+
+// ── BRASAS DEL FONDO ──
+function iniciarBrasas(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const canvas = document.getElementById('brasas');
+  const ctx = canvas.getContext('2d');
+  const ajustar = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+  ajustar();
+  addEventListener('resize', ajustar);
+  const nueva = y => ({x:Math.random()*canvas.width, y, r:0.6+Math.random()*1.6, v:0.2+Math.random()*0.6, fase:Math.random()*6.28});
+  const brasas = Array.from({length: innerWidth < 640 ? 22 : 45}, () => nueva(Math.random()*canvas.height));
+  (function cuadro(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    brasas.forEach((p,i) => {
+      p.y -= p.v; p.fase += 0.02; p.x += Math.sin(p.fase)*0.3;
+      if(p.y < -5) brasas[i] = nueva(canvas.height+5);
+      ctx.globalAlpha = 0.7 * Math.max(0, p.y/canvas.height);
+      ctx.fillStyle = i%3 ? '#ff4d00' : '#ffd700';
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.28); ctx.fill();
+    });
+    requestAnimationFrame(cuadro);
+  })();
 }
 
 // ── INIT ──
 initLogin();
+iniciarBrasas();
 </script>
 </body>
 </html>
